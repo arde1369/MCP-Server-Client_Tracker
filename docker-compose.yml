@@ -1,0 +1,14 @@
+services:
+  mcp-server-client-tracker:
+    container_name: MCP-Server-Client_Tracker
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: mcp-client-tracker:latest
+    ports:
+      - "8000:8000"
+    environment:
+      - CLIENT_TRACKER_BASE_URL=http://host.docker.internal:8080
+    restart: unless-stopped
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
